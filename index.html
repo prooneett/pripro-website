@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PRIPRO — an independent digital platform for creativity, technology, knowledge, enterprise and humanity.">
+<meta name="theme-color" content="#101116">
+<title>PRIPRO — One identity. Multiple possibilities.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101116;--panel:#191b23;--text:#f5f5f7;--muted:#a4a6b1;--line:#2b2d37;--accent:#b59cff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.site-header{height:78px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10;background:#101116ef;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
+.brand{font:800 1.65rem 'Manrope',Arial,sans-serif;letter-spacing:-.08em}
+.brand span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:34px;color:#c4c5cc;font-size:.9rem}
+.nav a:hover{color:white}
+.nav-cta{border:1px solid #56515f;padding:9px 17px;border-radius:99px;color:white}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+.hero{min-height:690px;padding:120px 9vw 35px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 78% 38%,#47316d55,transparent 38%),linear-gradient(120deg,#101116,#15151d 60%,#171323)}
+.hero-glow{position:absolute;width:480px;height:480px;border-radius:50%;right:8%;top:12%;background:radial-gradient(circle,#9870d52c,transparent 68%);filter:blur(12px)}
+.hero-content{position:relative;z-index:1;max-width:780px}
+.eyebrow{font-size:.69rem;letter-spacing:.2em;font-weight:700;color:#b8a5e8}
+.hero h1,.section h2{font:700 clamp(2.8rem,7vw,6.2rem)/1.04 'Manrope',Arial,sans-serif;letter-spacing:-.065em;margin:22px 0}
+.hero h1 em,.section h2 em{font-style:normal;color:#bba6f5}
+.hero-copy{max-width:560px;color:#b9bac4;font-size:1.12rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.button{display:inline-flex;align-items:center;gap:18px;padding:13px 20px;border-radius:4px;font-weight:700;font-size:.88rem}
+.primary{background:#b9a3f1;color:#17131f}
+.primary:hover{background:#d0c1ff}
+.secondary{border:1px solid #4a4853;color:#f4f2fa}
+.hero-mark{position:absolute;right:9%;top:26%;width:270px;height:270px;border:1px solid #c4a9f633;border-radius:50%;display:grid;place-items:center;color:#d4c4ff66;font:800 3.5rem 'Manrope',Arial,sans-serif;letter-spacing:-.1em;transform:rotate(-13deg)}
+.hero-mark i{position:absolute;width:340px;height:1px;background:#c4a9f633;transform:rotate(42deg)}
+.hero-mark b{font-weight:800}
+.hero-foot{display:flex;gap:35px;color:#777985;font-size:.65rem;letter-spacing:.2em;margin-top:100px}
+.section{padding:110px 9vw}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;align-items:end;border-bottom:1px solid var(--line)}
+.section h2{font-size:clamp(2.3rem,4.8vw,4.5rem);margin:18px 0 0}
+.intro-copy,.section-heading>p{color:var(--muted);max-width:440px;font-size:1.02rem}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
+.section-heading h2{font-size:clamp(2.4rem,5vw,4.5rem)}
+.division-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.division-card{min-height:265px;padding:25px;background:var(--panel);border:1px solid #ffffff0b;position:relative;overflow:hidden;transition:.25s}
+.division-card:hover{transform:translateY(-5px);border-color:#ffffff35;background:#20222c}
+.card-icon{font-size:1.7rem;color:var(--tone)}
+.card-no{display:block;margin-top:20px;font-size:.62rem;letter-spacing:.17em;color:#8c8e99}
+.division-card h3{font:700 1.35rem 'Manrope',Arial,sans-serif;margin:8px 0}
+.division-card p{font-size:.88rem;color:#a9abb5;max-width:290px;margin:0 0 25px}
+.card-link{font-size:.75rem;color:var(--tone);font-weight:700}
+.violet{--tone:#b79cff}.coral{--tone:#ff9a9a}.blue{--tone:#8dbbff}.green{--tone:#8ed9b4}.amber{--tone:#f4c477}.pink{--tone:#f19acb}.slate{--tone:#b7c4d5}.teal{--tone:#7fd6d0}.purple{--tone:#c2a0ff}
+.manifesto{background:linear-gradient(120deg,#1b1925,#151720);text-align:center}
+.manifesto h2{font-size:clamp(2.7rem,6vw,5rem)}
+.manifesto>p:not(.eyebrow){max-width:620px;margin:25px auto;color:var(--muted)}
+.manifesto-line{display:flex;justify-content:center;gap:clamp(15px,5vw,65px);flex-wrap:wrap;margin-top:55px;color:#d2c6f2;font-size:.75rem;letter-spacing:.12em}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;align-items:center}
+.contact h2{font-size:clamp(2.5rem,5vw,4.6rem)}
+.contact-box{background:var(--panel);padding:30px;border:1px solid var(--line)}
+.contact-box p{color:#c0c1ca;margin-top:0}
+.contact-box small{display:block;color:#777985;margin-top:18px;font-size:.7rem}
+.footer{padding:30px 9vw;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;color:#858792;font-size:.75rem}
+.footer .brand{color:white}.footer p{margin:0}
+@media(max-width:850px){.hero-mark{right:-100px;opacity:.45}.division-grid{grid-template-columns:repeat(2,1fr)}.intro,.contact{grid-template-columns:1fr;gap:25px}.section-heading{display:block}.section-heading>p{margin-top:18px}}
+@media(max-width:560px){.site-header{height:66px;padding:0 6vw}.menu-toggle{display:block}.nav{display:none;position:absolute;top:66px;left:0;right:0;background:#171820;padding:22px 6vw;flex-direction:column;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.hero{min-height:650px;padding:95px 7vw 25px}.hero-mark{width:210px;height:210px;right:-95px;top:30%;font-size:2.5rem}.hero-foot{gap:15px;flex-wrap:wrap;margin-top:85px;font-size:.56rem}.section{padding:75px 7vw}.division-grid{grid-template-columns:1fr}.division-card{min-height:225px}.footer{padding:25px 7vw;align-items:flex-start;flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#home" aria-label="PRIPRO home">PRIPRO<span>.</span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Main navigation">
+<a href="#divisions">Explore</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact" class="nav-cta">Contact</a>
+</nav>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="hero-glow"></div><div class="hero-content">
+<p class="eyebrow">AN INDEPENDENT DIGITAL ECOSYSTEM</p>
+<h1>One identity.<br><em>Multiple possibilities.</em></h1>
+<p class="hero-copy">A space where creativity, technology, knowledge, enterprise and humanity come together.</p>
+<div class="hero-actions"><a class="button primary" href="#divisions">Explore PRIPRO <span>↗</span></a><a class="button secondary" href="#about">Discover our vision</a></div>
+</div>
+<div class="hero-mark" aria-hidden="true"><span>PR</span><i></i><b>IPRO</b></div>
+<div class="hero-foot"><span>CREATE</span><span>EXPLORE</span><span>CONNECT</span><span>INSPIRE</span></div>
+</section>
+<section class="intro section" id="about">
+<div><p class="eyebrow">THE IDEA BEHIND PRIPRO</p><h2>Different directions.<br><em>One connected platform.</em></h2></div>
+<p class="intro-copy">PRIPRO is designed as an evolving digital home for independent projects and ideas. Each division can develop its own character while remaining part of a shared ecosystem.</p>
+</section>
+<section class="divisions section" id="divisions">
+<div class="section-heading"><div><p class="eyebrow">EXPLORE THE ECOSYSTEM</p><h2>Find your <em>space.</em></h2></div><p>Start with an interest. Discover where it can lead.</p></div>
+<div class="division-grid">
+<a class="division-card violet" href="#projects"><span class="card-icon">✳</span><span class="card-no">01 / CREATE</span><h3>Creative Studio</h3><p>Photography, AI imagery, visual design and cinematic films.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card coral" href="#projects"><span class="card-icon">♡</span><span class="card-no">02 / HUMANITY</span><h3>Humanity &amp; Rights</h3><p>Human rights, equality, awareness and social-impact initiatives.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card blue" href="#projects"><span class="card-icon">⌘</span><span class="card-no">03 / INNOVATE</span><h3>Technology &amp; AI</h3><p>Digital tools, artificial intelligence and experiments.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card green" href="#projects"><span class="card-icon">⌑</span><span class="card-no">04 / LEARN</span><h3>Knowledge &amp; Education</h3><p>Learning resources, explainers, research and useful guides.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card amber" href="#projects"><span class="card-icon">♫</span><span class="card-no">05 / EXPERIENCE</span><h3>Music &amp; Entertainment</h3><p>Music, storytelling, culture and creative entertainment.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card pink" href="#projects"><span class="card-icon">◎</span><span class="card-no">06 / IDENTITY</span><h3>Personal Portfolio</h3><p>Creative identity, selected work, experiences and milestones.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card slate" href="#projects"><span class="card-icon">▣</span><span class="card-no">07 / BUILD</span><h3>Business &amp; Services</h3><p>Professional services, collaborations and future ventures.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card teal" href="#projects"><span class="card-icon">◉</span><span class="card-no">08 / CONNECT</span><h3>Community &amp; Network</h3><p>People, partnerships, shared interests and collaboration.</p><span class="card-link">Explore division ↗</span></a>
+<a class="division-card purple" href="#projects"><span class="card-icon">＋</span><span class="card-no">09 / WHAT'S NEXT</span><h3>Future Projects</h3><p>A flexible home for new ideas and initiatives yet to come.</p><span class="card-link">Explore division ↗</span></a>
+</div>
+</section>
+<section class="manifesto section" id="projects">
+<p class="eyebrow">A LIVING PLATFORM</p><h2>Built to evolve.<br><em>Open to possibility.</em></h2>
+<p>PRIPRO will grow one meaningful project at a time. New ideas can find their place without losing the connection to the whole.</p>
+<div class="manifesto-line"><span>01 — Imagine</span><span>02 — Create</span><span>03 — Share</span><span>04 — Grow</span></div>
+</section>
+<section class="contact section" id="contact">
+<div><p class="eyebrow">LET'S CONNECT</p><h2>Have an idea?<br><em>Let's make room for it.</em></h2></div>
+<div class="contact-box"><p>For collaborations, questions or project enquiries, reach out by email.</p><a class="button primary" href="mailto:hello@pripro.xyz">Email PRIPRO ↗</a><small>Replace this address if you choose a different contact email.</small></div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="#home">PRIPRO<span>.</span></a><p>One identity. Multiple possibilities.</p><span>© <span id="year"></span> PRIPRO. All rights reserved.</span></footer>
+<script>
+const toggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
